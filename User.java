@@ -15,10 +15,6 @@ public class User {
         this.enabledChannels = enabledChannels;
     }
 
-    public boolean isNotificationEnabled(String channelId) {
-        return enabledChannels.contains(channelId);
-    }
-
     public String getId() {
         return id;
     }
@@ -33,5 +29,9 @@ public class User {
 
     public String getPhone() {
         return phone;
+    }
+
+    public boolean isNotificationEnabled(String channelId) {
+        return enabledChannels.contains(channelId);
     }
 }

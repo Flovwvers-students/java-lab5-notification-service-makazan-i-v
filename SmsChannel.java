@@ -6,7 +6,7 @@ public class SmsChannel implements NotificationChannel {
 
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
-        if (user.getPhone() == null || user.getPhone().isEmpty()) {
+        if (user.getPhone() == null || user.getPhone().isBlank()) {
             throw new NotificationDeliveryException("У пользователя " + user.getName() + " не указан телефон");
         }
         System.out.println("SMS на " + user.getPhone() + " (" + user.getName() + "): " + message);

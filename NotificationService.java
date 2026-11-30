@@ -13,8 +13,11 @@ public class NotificationService {
 
                 try {
                     channel.send(user, text);
-                } catch (NotificationDeliveryException e) {
-                    System.out.println("Ошибка доставки (" + channel.id() + ", " + user.getName() + "): " + e.getMessage());
+                } catch (NotificationDeliveryException exception) {
+                    System.out.println(
+                            "Ошибка доставки (" + channel.id() + ", " + user.getName() + "): "
+                                    + exception.getMessage()
+                    );
                 }
             }
         }

@@ -6,7 +6,7 @@ public class PushChannel implements NotificationChannel {
 
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
-        if (user.getId() == null || user.getId().isEmpty()) {
+        if (user.getId() == null || user.getId().isBlank()) {
             throw new NotificationDeliveryException("У пользователя " + user.getName() + " нет ID");
         }
         System.out.println("Push для ID " + user.getId() + " (" + user.getName() + "): " + message);
